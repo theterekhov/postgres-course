@@ -1,7 +1,8 @@
 """CRUD-операции с PostgreSQL из Python.
 
-Скрипт подключается к базе через psycopg 3 и реализует четыре операции
-над таблицей products: создание, чтение, обновление и удаление.
+Скрипт подключается к PostgreSQL через psycopg 3 и работает с таблицей
+products. Здесь четыре операции из задания: create, read_all, update
+и delete.
 
 Параметры подключения берутся из переменных окружения, значения по
 умолчанию совпадают с настройками из README:
@@ -12,7 +13,7 @@
     DB_HOST=127.0.0.1
     DB_PORT=5432
 
-Запуск демонстрации: python crud_app.py
+Запуск: python crud_app.py
 """
 
 from __future__ import annotations
@@ -46,7 +47,7 @@ def get_db_config() -> dict[str, Any]:
 
 @contextmanager
 def get_connection() -> Iterator[psycopg.Connection]:
-    """Открывает соединение и гарантированно закрывает его после работы."""
+    """Открывает соединение и закрывает его после работы."""
     connection = psycopg.connect(**get_db_config())
     try:
         yield connection
@@ -146,7 +147,7 @@ def delete(id: int) -> bool:
 
 
 def demo() -> None:
-    """Демонстрация всех четырёх операций на тестовых данных."""
+    """Показывает работу всех четырёх функций."""
     init_schema()
 
     first_id = create("Клавиатура", 4500.00, 12)
